@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Special 2026</title>
+<style>
+    body {
+        font-family: 'Cursive', sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #fff;
+        overflow: hidden;
+    }
+    .card {
+        display: none;
+        width: 400px;
+        height: 500px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        background: white;
+    }
+    .active { display: block; }
+    .pixel-cat { width: 100px; height: 100px; margin: 10px auto; }
+    input, button { padding: 10px; border-radius: 10px; border: none; cursor: pointer; font-size: 16px; }
+    .pink-btn { background: pink; color: white; font-weight: bold; }
+    .yellow-btn { background: yellow; }
+    .skyblue-btn { background: skyblue; }
+    .maroon-card { background: darkred; color: white; }
+    .pink-card { background: pink; color: white; }
+    .shake { animation: shake 0.5s; }
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        50% { transform: translateX(10px); }
+        75% { transform: translateX(-10px); }
+        100% { transform: translateX(0); }
+    }
+    .hearts { font-size: 24px; color: red; margin: 10px; }
+    .gold-btn { background: gold; font-style: cursive; padding: 10px 20px; margin: 5px; position:absolute; cursor:pointer; }
+    .love-msg { font-family: 'Cursive', sans-serif; font-size: 28px; color: pink; font-weight:bold; text-align:center; }
+    .glitter { animation: glitter 1s infinite alternate; }
+    @keyframes glitter {
+        0% { text-shadow: 0 0 5px white; }
+        50% { text-shadow: 0 0 15px pink; }
+        100% { text-shadow: 0 0 5px white; }
+    }
+    #hearts-container div {
+        position: absolute;
+        font-size: 24px;
+        pointer-events: none;
+        user-select: none;
+    }
+</style>
+</head>
+<body>
+
+<!-- CARD 1 -->
+<div class="card active" id="card1">
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" class="pixel-cat" alt="Pixel Cat">
+    <h1 style="color:pink; font-family:cursive;">Tuki</h1>
+    <p style="color:black;">Enter the passcode</p>
+    <input type="text" id="passcode" placeholder="Enter code">
+    <button class="pink-btn" onclick="checkCode()">Enter</button>
+    <p id="clickEnter" style="cursor:pointer; margin-top:20px;" onclick="goCard2()">click to enter >></p>
+</div>
+
+<!-- CARD 2 -->
+<div class="card pink-card" id="card2">
+    <h2>What's your nickname?</h2>
+    <div id="lives" class="hearts">❤️❤️❤️❤️❤️</div>
+    <input type="text" id="nickname" placeholder="Enter nickname">
+    <button class="pink-btn" onclick="checkNickname()">Enter</button>
+</div>
+
+<!-- CARD 3 -->
+<div class="card" id="card3">
+    <p style="color:pink; font-family:cursive;">So, you’ve some rules, as amk vote diso and ami tmr pakhi markar nirbachito prarthi:</p>
+    <div style="text-align:left; font-weight:bold; font-style:italic;">
+        <p>1. Amk princess treatment dite hobe daily and amr kotha shunte hbe shob monojog diye.</p>
+        <p>2. Amake meaning bujhe sorry bola lagbe, I love you bola lagbe, value diye bola lagbe. Ghurte niye gele khawaite hbe.</p>
+        <p>3. Amar raag bhangaite hobe and amr upre ego khatano jabena. Amk pappi dite hbe onekgula.</p>
+        <p>4. Amk amr nickname dite hbe onk gula shundor shundor. Brag about me infront of everyone.</p>
+        <p>5. Amk biral ene dite hobe choto choto pucchi pucchi.</p>
+        <p>6. Amr shob condition mante hbe, amk respect effort care shob dite hbe.</p>
+        <p>7. AMAR EMOTIONS BUJHTE HOBE NAILE TOR JAAN KOBOJ KORE DIBO.</p>
+    </div>
+    <p style="cursor:pointer; margin-top:20px;" onclick="goCard4()">flip to go next</p>
+</div>
+
+<!-- CARD 4 -->
+<div class="card maroon-card" id="card4">
+    <p style="font-family:cursive; font-size:20px;">So amr plan shob bujhla ekhon bolo, WILL YOU BE MY VALENTINE?</p>
+    <button class="gold-btn" id="yesBtn" onclick="yesMove()">Yes</button>
+    <button class="gold-btn" style="top: 60%; left: 50%;" onclick="noClick()">No</button>
+    <div id="yesMsg" style="margin-top:20px; font-style:italic;"></div>
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" class="pixel-cat" id="card4Gif">
+</div>
+
+<!-- CARD 5 -->
+<div class="card" id="card5">
+    <div class="love-msg glitter">I Love You 💖💖💖</div>
+    <img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" style="width:150px; margin-top:20px;">
+    <div id="hearts-container"></div>
+</div>
+
+<script>
+    // CARD 1
+    function checkCode() {
+        const code = document.getElementById('passcode').value;
+        const card = document.getElementById('card1');
+        if(code == "106649"){
+            goCard2();
+        } else {
+            card.classList.add('shake');
+            setTimeout(() => { card.classList.remove('shake'); }, 500);
+        }
+    }
+    function goCard2() {
+        document.getElementById('card1').classList.remove('active');
+        document.getElementById('card2').classList.add('active');
+    }
+
+    // CARD 2
+    let lives = 5;
+    function checkNickname() {
+        const nick = document.getElementById('nickname').value.toLowerCase();
+        const hearts = document.getElementById('lives');
+        if(nick === "tafi") {
+            document.getElementById('card2').classList.remove('active');
+            document.getElementById('card3').classList.add('active');
+        } else {
+            lives--;
+            hearts.innerHTML = "❤️".repeat(lives);
+            if(lives <= 0){
+                alert("Back to start!");
+                location.reload();
+            }
+        }
+    }
+
+    // CARD 3
+    function goCard4() {
+        document.getElementById('card3').classList.remove('active');
+        document.getElementById('card4').classList.add('active');
+    }
+
+    // CARD 4 - Yes button dodge move
+    let yesClicks = 0;
+    const yesMessages = [
+        "Oops, arekbar try koro",
+        "plis abar try koro",
+        "huh parbana try koro",
+        "definitely hobe ebar try it",
+        "sorry ebar last yes dao",
+        "ami hobona tor valentine shor",
+        "accha jao bhabi",
+        "umm amk khawaba?",
+        "amar emotion bujhba toh?",
+        "ok I love you so much."
+    ];
+
+    function yesMove() {
+        yesClicks++;
+        const yesBtn = document.getElementById('yesBtn');
+        const card = document.getElementById('card4');
+
+        // Random position inside card
+        const maxX = card.clientWidth - yesBtn.clientWidth - 20;
+        const maxY = card.clientHeight - yesBtn.clientHeight - 20;
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        yesBtn.style.left = randomX + "px";
+        yesBtn.style.top = randomY + "px";
+
+        // Update message
+        if(yesClicks <= yesMessages.length) {
+            document.getElementById('yesMsg').innerText = yesMessages[yesClicks-1];
+        }
+
+        // After 10th click, go to card 5
+        if(yesClicks === yesMessages.length) {
+            setTimeout(() => {
+                document.getElementById('card4').classList.remove('active');
+                document.getElementById('card5').classList.add('active');
+            }, 500);
+        }
+    }
+
+    function noClick() {
+        document.getElementById('yesMsg').innerText = "Tenth time e bhalo kichu paite paro";
+    }
+
+    // CARD 5 floating hearts
+    function createHeart() {
+        const heartContainer = document.getElementById('hearts-container');
+        const heart = document.createElement('div');
+        heart.innerText = ["❤️","💖","💘","💕"][Math.floor(Math.random()*4)];
+        heart.style.fontSize = Math.random()*24 + 16 + "px";
+        heart.style.left = Math.random()*90 + "%";
+        heart.style.top = "100%";
+        heart.style.opacity = 1;
+        heart.style.transition = "all 3s linear";
+        heartContainer.appendChild(heart);
+
+        setTimeout(() => {
+            heart.style.top = Math.random()*20 + "%";
+            heart.style.opacity = 0;
+            heart.style.transform = `translateX(${(Math.random()-0.5)*100}px)`;
+        }, 50);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
